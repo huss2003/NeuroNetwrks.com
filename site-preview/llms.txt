@@ -2,7 +2,7 @@
 
 > Practical AI and technology education in India. Six-month AI Foundation course (104 hours, open from Class 9) and five three-year specialisations for students from Class 11 onwards (624 hours each). Every three-year month ends with a project and a one-hour exam. Fees are shared on enquiry.
 
-Contact: Hussain@neuronetwrks.com
+Contact: jair@neuronetwrks.com, +91 70381 44005
 
 ## Programs
 - [AI Foundation](https://neuronetwrks.com/programs/ai-foundation): 6 months, 104 hours. A beginner course from AI literacy to Python, data, machine learning, generative AI, RAG and AI agents, ending with a deployed AI application and a capstone.
