@@ -50,7 +50,7 @@ Astro 7 (static output) · Tailwind CSS v4 (`@tailwindcss/vite`, tokens in `@the
 9. **Every page** has unique `<title>` (≤ 60 chars), meta description (≤ 155), canonical, OG/Twitter tags, `BreadcrumbList`, and the JSON-LD for its type (see `src/lib/schema.ts`). Run `/seo-check` before finishing a page.
 10. **Forms** follow the DPDP rules in `docs/PLAN.md` section 9: parent-first flow for under-18s, unticked consent boxes, versioned notice, Turnstile, honeypot, rate limit. Sheet writes use `valueInputOption=RAW` and neutralise cells starting with `= + - @`.
 11. **Secrets** live in Cloudflare/GitHub secrets and `.dev.vars` (git-ignored). Never print, commit, or log a secret. Never put an email or phone number in the repo that the owner has not approved.
-12. **No third-party scripts** except GA4 (after consent, via Partytown) and Cloudflare Turnstile. No chat widgets, no ad pixels, no remarketing, no tracking aimed at under-18s.
+12. **No third-party scripts** except GA4 (after consent, via Partytown) and Cloudflare Turnstile. Owner exception (2 Dec 2026): the Brandjet analytics tag (`ANALYTICS_TAG` in `tools/preview-gen/build.py`) goes just before `</head>` on every page. No chat widgets, no ad pixels, no remarketing, no tracking aimed at under-18s.
 13. **Do not add dependencies** casually. Justify each in the PR description with its size cost.
 
 ## Design rules (editorial, premium, bright)
