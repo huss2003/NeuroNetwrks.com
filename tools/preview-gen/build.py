@@ -284,7 +284,6 @@ def home():
 <p>In the three-year specialisation programs, every learner takes part in an individual or a collaborative project and an examination, to show proof of learning.</p></div>
 <div class="actions fade">{btn("primary", "/programs", "Explore Programs")}{btn("secondary", "/learning-experience", "See the learning experience", False)}</div>
 <p class="hero-note fade"><span class="ic" aria-hidden="true">{icon("layers")}</span><span>AI Foundation from Class 9. Specialisations from Class 11.<br>From 104 to 624 hours.</span></p></div>
-{stair("r-hero", "Module Stack: a spiral staircase of 36 glass plates, one for each monthly module, with a green bead for each monthly project", {"n": 36, "lit": 0.2, "yaw": -0.7, "dist": 15.2, "dy": -0.1}, "heroStair", True)}
 </div></section>
 <div class="wrap"><ul class="pillars" aria-label="What to expect">
 <li><span class="ic">{icon("cube")}</span><span><b>Project-based</b><span>A project every month</span></span></li>
