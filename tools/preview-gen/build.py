@@ -109,6 +109,8 @@ def ga_head():
     return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
             "gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});"
             "document.documentElement.dataset.ga='%s'</script>" % GA_ID)
+# Site analytics tag (owner-supplied, 2 Dec 2026). Added just before </head> on every page.
+ANALYTICS_TAG = '<script defer strategy="afterInteractive" data-website-id="18f41052-ca5b-420d-81ef-2a05b6af1992" data-domain="neuronetwrks.com" src="https://analytics.brandjet.ai/api/script.js"></script>'
 ORG_ID = SITE + "/#organization"
 PUBLISHER = {"@type": "Organization", "@id": ORG_ID, "name": "Neuronetworks AI Ed", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-512.png", "width": 512, "height": 512}}
 # Official profiles (LinkedIn, Instagram, YouTube, Google Business Profile). Add each URL once it exists.
@@ -160,7 +162,7 @@ def layout(route, title, body, active="none", desc=None, jsonld=None):
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(t) if "/assets/og/" in og else "Neuronetworks AI Ed: Learn. Develop. Create."}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(t)}"><meta name="twitter:description" content="{E(d)}"><meta name="twitter:image" content="{og}">
 <link rel="preload" href="/assets/f-jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}"><link rel="alternate" type="application/rss+xml" title="Neuronetworks AI Ed guides" href="/guides/feed.xml">{ga_head()}{ld}</head>
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}"><link rel="alternate" type="application/rss+xml" title="Neuronetworks AI Ed guides" href="/guides/feed.xml">{ga_head()}{ld}{ANALYTICS_TAG}</head>
 <body><a class="skip" href="#main">Skip to content</a>
 {header(active)}<main id="main">{body}</main>{footer()}<script src="/assets/site.js?v={ASSET_V}" defer></script></body></html>'''
 
@@ -730,9 +732,9 @@ def main():
     _I.open(os.path.join(HERE, "assets", "favicon-src.png")).convert("RGBA").save(OUT + "/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
     open(OUT + f"/{INDEXNOW_KEY}.txt", "w").write(INDEXNOW_KEY)
     open(OUT + "/vercel.json", "w").write(json.dumps({"cleanUrls": True, "trailingSlash": False, "redirects": [{"source": "/faculty-and-team", "destination": "/about", "permanent": True}] + [{"source": "/guides/" + o, "destination": "/guides/" + n, "permanent": True} for o, n in json.load(open(os.path.join(HERE, "redirects_merged.json"))).items()], "headers": [
-        {"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}, {"key": "X-Frame-Options", "value": "DENY"}, {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"}, {"key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'"}]},
+        {"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}, {"key": "X-Frame-Options", "value": "DENY"}, {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"}, {"key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://analytics.brandjet.ai; connect-src 'self' https://analytics.brandjet.ai https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'"}]},
         {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600, must-revalidate"}]}, {"source": "/((?!assets/).*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]}]}, indent=1))
-    open(OUT + "/404.html", "w").write('<!doctype html><html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Neuronetworks AI Ed</title><meta name="robots" content="noindex"><body style="font-family:system-ui;padding:80px 24px;background:#F6F9FD;color:#0B1B33"><h1>Page not found</h1><p><a href="/" style="color:#006DEE">Go to the home page</a></p></body></html>')
+    open(OUT + "/404.html", "w").write('<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Neuronetworks AI Ed</title><meta name="robots" content="noindex">' + ANALYTICS_TAG + '</head><body style="font-family:system-ui;padding:80px 24px;background:#F6F9FD;color:#0B1B33"><h1>Page not found</h1><p><a href="/" style="color:#006DEE">Go to the home page</a></p></body></html>')
     print("built", len(glob.glob(OUT + "/**/*.html", recursive=True)), "pages")
 
 if __name__ == "__main__":
