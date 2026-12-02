@@ -6,3 +6,7 @@ package-lock.json
 test-results/
 playwright-report/
 .lighthouseci/
+site-preview
+tools/preview-gen
+.claude
+memory

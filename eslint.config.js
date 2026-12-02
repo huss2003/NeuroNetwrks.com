@@ -3,7 +3,17 @@ import tseslint from 'typescript-eslint';
 import astro from 'eslint-plugin-astro';
 
 export default [
-  { ignores: ['dist/', '.astro/', '.wrangler/', 'node_modules/', 'docs/'] },
+  {
+    ignores: [
+      'dist/',
+      '.astro/',
+      '.wrangler/',
+      'node_modules/',
+      'docs/',
+      'site-preview/',
+      'tools/preview-gen/',
+    ],
+  },
   {
     files: ['scripts/**/*.mjs', '*.config.*'],
     languageOptions: {
