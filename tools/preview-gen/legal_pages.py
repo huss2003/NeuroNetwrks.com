@@ -20,6 +20,8 @@ def privacy_page():
      ("Cookies and Google Analytics", "<p>We use Google Analytics 4 to see which pages help visitors. It loads only after you choose <strong>Allow analytics</strong> in the cookie banner. "
       "If you do not allow it, Google Analytics does not load. Your choice is saved in your browser so we do not ask again, and you can change it at any time with <strong>Cookie settings</strong> in the footer.</p>"
       "<p>We do not use advertising cookies, remarketing or ad pixels, and we do not sell personal information.</p>"),
+     ("The student survey", "<p>The <a href=\"/survey\">student survey</a> asks about age range, studies, city and learning habits. It does not ask for a name, email or phone number. "
+      "Answers are saved in a Google Form and its response sheet that only our team can open, and we use them only to plan our courses.</p>"),
      ("Who can see your information", "<p>Only our team. We use Google services to store enquiries and, if you allow it, to measure page visits. We do not share enquiry details with anyone else unless the law requires it.</p>"),
      ("How long we keep it, and deletion", "<ul><li><strong>Enquiries:</strong> if you do not join, we delete your details 12 months after our last contact.</li>"
       "<li><strong>Student records:</strong> kept for the length of the program plus two years, so certificates can be verified, then deleted.</li>"

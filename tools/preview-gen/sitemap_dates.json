@@ -1,170 +1,174 @@
 {
 "/": [
-"f920b2aaad4912ea",
-"2026-12-02"
+"ac600e82cfc45865",
+"2026-12-03"
 ],
 "/about": [
-"68895c1d94360551",
-"2026-12-02"
+"639bd5ebb578bf78",
+"2026-12-03"
 ],
 "/admissions": [
-"bdad3cf84090f895",
-"2026-12-02"
+"34b2155803b14aa8",
+"2026-12-03"
 ],
 "/contact": [
-"73a6f715b4244a39",
-"2026-12-02"
+"38f9fce999a78728",
+"2026-12-03"
 ],
 "/curriculum": [
-"3808cd92982c4f3c",
-"2026-12-02"
+"8cbb49b049a303c8",
+"2026-12-03"
 ],
 "/faqs": [
-"51918ba146d0a1bb",
-"2026-12-02"
+"329a01cab277d47d",
+"2026-12-03"
 ],
 "/guides": [
-"42bb550a1eea9f4e",
-"2026-12-02"
+"94022e455fb80958",
+"2026-12-03"
 ],
 "/guides/ai-courses-after-10th": [
-"ab631840a454ae42",
-"2026-12-02"
+"b1029c524a5a9a6e",
+"2026-12-03"
 ],
 "/guides/ai-projects-for-students": [
-"5347399e642e0b10",
-"2026-12-02"
+"51183bb7cfcc452f",
+"2026-12-03"
 ],
 "/guides/ai-vs-software-vs-data-science": [
-"7470338651e262ac",
-"2026-12-02"
+"72615fcedd6b6f9a",
+"2026-12-03"
 ],
 "/guides/become-ai-developer-after-10th": [
-"66ab06dcbd897796",
-"2026-12-02"
+"9d2011fe7ed4cc44",
+"2026-12-03"
 ],
 "/guides/become-ai-engineer-after-10th": [
-"e86566ecc8e42ee0",
-"2026-12-02"
+"5b518edbae39a23b",
+"2026-12-03"
 ],
 "/guides/become-app-developer-after-10th": [
-"ce3fa8d44ba75af3",
-"2026-12-02"
+"eacffc6a08c10f98",
+"2026-12-03"
 ],
 "/guides/become-data-analyst-after-10th": [
-"16f0cbd44945da2c",
-"2026-12-02"
+"d480222c4303ca41",
+"2026-12-03"
 ],
 "/guides/become-data-scientist-after-10th": [
-"dfedc331b2f86df3",
-"2026-12-02"
+"3cd2e74b19f402a6",
+"2026-12-03"
 ],
 "/guides/become-ethical-hacker-after-10th": [
-"f7d59e8ecc713695",
-"2026-12-02"
+"798537d227445c02",
+"2026-12-03"
 ],
 "/guides/become-game-developer-after-10th": [
-"ec2c3de5a2bfb923",
-"2026-12-02"
+"a836f9d0119b611c",
+"2026-12-03"
 ],
 "/guides/become-machine-learning-engineer-after-10th": [
-"075aaf2d3e9a857b",
-"2026-12-02"
+"db172dbd2540d349",
+"2026-12-03"
 ],
 "/guides/become-programmer-after-10th": [
-"ac572890cd522c96",
-"2026-12-02"
+"22c6c4e45898fc2a",
+"2026-12-03"
 ],
 "/guides/become-software-engineer-after-10th": [
-"2fdb12e084e73f3d",
-"2026-12-02"
+"24de283dccb5ba88",
+"2026-12-03"
 ],
 "/guides/become-web-developer-after-10th": [
-"4088738cd6ce5f37",
-"2026-12-02"
+"e6615245a6755cce",
+"2026-12-03"
 ],
 "/guides/career-options-after-10th": [
-"5cd8fb0387ea5fd8",
-"2026-12-02"
+"52264e9b90e53113",
+"2026-12-03"
 ],
 "/guides/computer-coding-courses-after-10th": [
-"05f733b4b5a4cbee",
-"2026-12-02"
+"8dfd96b2e0c8d026",
+"2026-12-03"
 ],
 "/guides/courses-after-10th": [
-"c1254a0d5e099f15",
-"2026-12-02"
+"3d4abbb1ba07f166",
+"2026-12-03"
 ],
 "/guides/cyber-security-course-after-10th": [
-"9637fc9c06c22b19",
-"2026-12-02"
+"18a750e0e689ddbd",
+"2026-12-03"
 ],
 "/guides/data-science-after-10th": [
-"ee8529714b7201ef",
-"2026-12-02"
+"d075f11643e7370d",
+"2026-12-03"
 ],
 "/guides/python-project-ideas-for-students": [
-"57dfd2b4f347121f",
-"2026-12-02"
+"4abd4152210e86ba",
+"2026-12-03"
 ],
 "/guides/ui-ux-designer-after-10th": [
-"c7b080392f9ab6f3",
-"2026-12-02"
+"e9ce1e73a5ad46db",
+"2026-12-03"
 ],
 "/learning-experience": [
-"a6b77b20338ca60d",
-"2026-12-02"
+"fa181203f442a37e",
+"2026-12-03"
 ],
 "/privacy": [
-"2a80e8b678aeb247",
-"2026-12-02"
+"6e9f5d5b35ad308f",
+"2026-12-03"
 ],
 "/programs": [
-"ba001ecbd089539c",
-"2026-12-02"
+"6d65c5a692953d92",
+"2026-12-03"
 ],
 "/programs/ai-foundation": [
-"d6a1d4308741cf49",
-"2026-12-02"
+"9074ac447968219a",
+"2026-12-03"
 ],
 "/programs/ai-ml-engineering": [
-"c02e23eb61e9535f",
-"2026-12-02"
+"c943102845e60eef",
+"2026-12-03"
 ],
 "/programs/cybersecurity": [
-"a828addc125f8765",
-"2026-12-02"
+"bfbad67f08f8ea74",
+"2026-12-03"
 ],
 "/programs/data-science-ai": [
-"a2cbf9172628e399",
-"2026-12-02"
+"cb313f200988b27f",
+"2026-12-03"
 ],
 "/programs/product-ux-ai-design": [
-"745444580eb7a162",
-"2026-12-02"
+"7f78a546f4676986",
+"2026-12-03"
 ],
 "/programs/software-development": [
-"f45d9971518c37de",
-"2026-12-02"
+"e278ded0f073e8c5",
+"2026-12-03"
 ],
 "/projects": [
-"0b2049815a9b0e8b",
-"2026-12-02"
+"265b25596f294cae",
+"2026-12-03"
 ],
 "/projects/agentflow-ai": [
-"5244fe5722f3eb8e",
-"2026-12-02"
+"0979254ecf956184",
+"2026-12-03"
 ],
 "/projects/document-rag-assistant": [
-"76a025c7d734c896",
-"2026-12-02"
+"7dc8fcc24661c46a",
+"2026-12-03"
 ],
 "/projects/image-classification": [
-"46317e2a694751fb",
-"2026-12-02"
+"12e125017bbdb280",
+"2026-12-03"
+],
+"/survey": [
+"68d77921ce2a21e7",
+"2026-12-03"
 ],
 "/terms": [
-"a4d42303f4dee5b7",
-"2026-12-02"
+"fe9098c928447911",
+"2026-12-03"
 ]
 }

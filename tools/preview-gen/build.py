@@ -74,7 +74,7 @@ def footer():
 </div>
 <nav aria-label="Programs"><h2>Programs</h2><ul>{pl}</ul></nav>
 <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/learning-experience">Learning Experience</a></li><li><a href="/projects">Projects</a></li></ul></nav>
-<nav aria-label="Resources"><h2>Resources</h2><ul><li><a href="/guides">Guides</a></li><li><a href="/curriculum">Curriculum</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/programs">Compare programs</a></li></ul></nav>
+<nav aria-label="Resources"><h2>Resources</h2><ul><li><a href="/guides">Guides</a></li><li><a href="/curriculum">Curriculum</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/programs">Compare programs</a></li><li><a href="/survey">Student survey</a></li></ul></nav>
 <div><h2>Admissions and contact</h2><ul><li><a href="/admissions">Admissions</a></li><li><a href="/contact">Contact</a></li></ul><p class="small" style="margin-top:16px"><a href="tel:+917038144005">+91 70381 44005</a></p><p class="small" style="margin-top:6px"><a href="mailto:jair@neuronetwrks.com">jair@neuronetwrks.com</a></p><p class="small muted" style="margin-top:6px">Online classes · India</p></div>
 </div>
 <div class="ft-base"><span>© Neuronetworks AI Ed Private Limited. All rights reserved.</span><nav aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a>{'<button type="button" class="ft-cookie" data-consent-open>Cookie settings</button>' if GA_ID else ''}{'<button type="button" class="ft-cookie" data-nnbot-show hidden>Show the robot</button>' if NNBOT_ON else ''}</nav><span>Designed for curious minds. Built for what's next.</span></div>
@@ -118,7 +118,7 @@ SAME_AS = []
 ORG = {"@type": "EducationalOrganization", "@id": ORG_ID, "name": "Neuronetworks AI Ed", "legalName": "Neuronetworks AI Ed Private Limited", "alternateName": ["NeuroNetworks AI Ed", "Neuronetworks", "NeuroNetworks", "neuronetwrks"], "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "email": "jair@neuronetwrks.com", "telephone": "+91-7038144005", "description": "Practical AI and technology programs: a six-month AI Foundation course from Class 9 and three-year specialisations from Class 11.", "areaServed": {"@type": "Country", "name": "India"}, "slogan": "Learn · Develop · Create", "knowsAbout": ["Artificial intelligence", "Machine learning", "Generative AI", "Software development", "Data science", "UI/UX design", "Cyber security", "Python programming"], "sameAs": SAME_AS}
 if not SAME_AS: ORG.pop("sameAs")
 ORG["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "AI and technology programs from Class 9", "itemListElement": [{"@type": "Offer", "itemOffered": {"@id": f"{SITE}/programs/{p[0]}#course"}} for p in PROGRAMS]}
-CRUMB = {"programs": "Programs", "projects": "Projects", "about": "About", "admissions": "Admissions", "faqs": "FAQs", "contact": "Contact", "curriculum": "Curriculum", "learning-experience": "Learning Experience", "faculty-and-team": "Faculty and team"}
+CRUMB = {"programs": "Programs", "projects": "Projects", "about": "About", "admissions": "Admissions", "faqs": "FAQs", "contact": "Contact", "curriculum": "Curriculum", "learning-experience": "Learning Experience", "faculty-and-team": "Faculty and team", "survey": "Student survey"}
 _tagre = re.compile(r"<[^>]+>")
 def _txt(h): return html.unescape(re.sub(r"\s+", " ", _tagre.sub(" ", h))).strip()
 
@@ -590,6 +590,7 @@ exec(open(os.path.join(HERE, 'career_pages.py')).read())
 exec(open(os.path.join(HERE, 'seo_pages.py')).read())
 exec(open(os.path.join(HERE, 'legal_pages.py')).read())
 exec(open(os.path.join(HERE, 'ai_lab.py')).read())
+exec(open(os.path.join(HERE, 'survey_page.py')).read())
 exec(open(os.path.join(HERE, 'og_images.py')).read())
 
 FOUNDER_ON = False  # founder section (Jair Dsouza) hidden by owner, 21 Oct 2026; set True to show it again
@@ -673,7 +674,7 @@ def main():
     for r, fn in PROJECT_PAGES.items(): write(r, fn())
     for r, fn in GUIDE_PAGES.items(): write(r, fn())
     write("/about", about_page())
-    write("/admissions", admissions_page()); write("/faqs", faq_page()); write("/contact", contact_page()); write("/privacy", privacy_page()); write("/terms", terms_page())
+    write("/admissions", admissions_page()); write("/faqs", faq_page()); write("/contact", contact_page()); write("/privacy", privacy_page()); write("/terms", terms_page()); write("/survey", survey_page())
     open(OUT + "/robots.txt", "w").write("User-agent: *\nAllow: /\n\n# AI search and answer engines\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\n# AI training crawlers: allowed by the owner (decision 14 Oct 2026)\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: anthropic-ai\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Applebot-Extended\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nUser-agent: Meta-ExternalAgent\nAllow: /\n\nUser-agent: cohere-ai\nAllow: /\n\nUser-agent: Amazonbot\nAllow: /\n\nUser-agent: DuckAssistBot\nAllow: /\n\nUser-agent: Bytespider\nAllow: /\n\nSitemap: https://neuronetwrks.com/sitemap.xml\n")
     import datetime as _dt
     today = _dt.date.today().isoformat()
