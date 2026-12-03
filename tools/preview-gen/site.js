@@ -305,6 +305,83 @@
     $('#again').addEventListener('click', function () { form.reset(); form.hidden = false; $('#ok').classList.remove('show'); under.hidden = true; send.disabled = false; f.name.focus(); });
   }
 
+  /* ---- Student survey (/survey): steps, Q5 branch, pick-3 limit, sends to the Google Form ---- */
+  var sv = $('#survey');
+  if (sv) {
+    var card = sv.closest('.sv-card'), steps = $$('.sv-step', sv), cur = 0, svErr = $('#sv-err');
+    var bNext = $('[data-sv-next]', sv), bBack = $('[data-sv-back]', sv), bSend = $('#sv-send'), ph = sv.querySelector('input[name=pageHistory]');
+    sv.classList.add('sv-js');
+    var q5yes = function () { var r = sv.querySelector('[data-q=q5] input:checked'); return !!r && r.value === 'Yes'; };
+    var otherOn = function (inp) { var o = sv.querySelector('[data-other="' + inp.id + '"]'); return !!o && o.checked && !o.disabled; };
+    var others = function () { $$('.sv-other-inp', sv).forEach(function (inp) { var on = otherOn(inp); inp.hidden = !on; inp.disabled = !on; }); };
+    var branch = function () {
+      var on = q5yes();
+      $$('[data-branch=yes]', sv).forEach(function (q) { q.hidden = !on; $$('input,textarea', q).forEach(function (el) { if (!el.classList.contains('sv-other-inp')) el.disabled = !on; }); });
+      others();
+      ph.value = on ? ph.dataset.yes : ph.dataset.no;
+    };
+    var cap = function () { $$('[data-max]', sv).forEach(function (q) { var bx = $$('input[type=checkbox]', q), n = bx.filter(function (b) { return b.checked; }).length, max = +q.dataset.max; bx.forEach(function (b) { b.disabled = !b.checked && n >= max; b.closest('.radio').classList.toggle('is-off', b.disabled); }); }); };
+    var qLabel = function (q) { var l = q.querySelector('legend,label'); return l ? l.textContent.replace(/^\d+/, '').replace('(optional)', '').trim() : ''; };
+    var checkStep = function (i) {
+      var errs = [];
+      $$('.sv-q', steps[i]).forEach(function (q) {
+        var m = q.querySelector('.msg'), msg = '';
+        if (!q.hidden && q.dataset.req) {
+          var ch = $$('input[type=radio],input[type=checkbox]', q), tx = q.querySelector('input.inp:not(.sv-other-inp),textarea');
+          if (ch.length && !ch.some(function (c) { return c.checked; })) msg = 'Pick an answer.';
+          else if (!ch.length && tx && !tx.value.trim()) msg = 'Type your answer.';
+          var oi = q.querySelector('.sv-other-inp'); if (!msg && oi && otherOn(oi) && !oi.value.trim()) msg = 'Type your answer for Other.';
+        }
+        m.textContent = msg; m.className = 'msg' + (msg ? ' e' : ''); q.classList.toggle('sv-bad', !!msg);
+        if (msg) errs.push([q, msg]);
+      });
+      return errs;
+    };
+    var showErr = function (errs) {
+      if (!errs.length) { svErr.hidden = true; svErr.innerHTML = ''; return; }
+      svErr.hidden = false;
+      svErr.innerHTML = '<h2 class="h4" style="font-size:1.05rem">Please answer ' + errs.length + (errs.length === 1 ? ' question' : ' questions') + ' to continue</h2><ul>' + errs.map(function (e) { return '<li><a href="#' + e[0].id + '">' + qLabel(e[0]) + '</a></li>'; }).join('') + '</ul>';
+      var f = errs[0][0].querySelector('input:not([disabled]),textarea'); if (f) f.focus();
+    };
+    var msgBox = function (h, p) { svErr.hidden = false; svErr.innerHTML = '<h2 class="h4" style="font-size:1.05rem">' + h + '</h2><p>' + p + '</p>'; svErr.setAttribute('tabindex', '-1'); svErr.focus(); };
+    var go = function (i, focus) {
+      cur = i; steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      bBack.hidden = i === 0; bNext.hidden = i === steps.length - 1; bSend.hidden = i !== steps.length - 1;
+      var nEl = $('[data-sv-n]', card), bar = $('[data-sv-bar]', card); if (nEl) nEl.textContent = i + 1; if (bar) bar.style.width = ((i + 1) / steps.length * 100) + '%';
+      showErr([]);
+      if (focus) {
+        var h = steps[i].querySelector('.sv-step-h'); h.setAttribute('tabindex', '-1');
+        var top = card.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.4) card.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+        h.focus({ preventScroll: true });
+      }
+    };
+    sv.addEventListener('change', function (e) {
+      var t = e.target; cap(); branch();
+      var q = t.closest('.sv-q'); if (q && q.classList.contains('sv-bad') && (t.type === 'radio' || t.type === 'checkbox')) checkStep(cur);
+      if (t.dataset.other && t.checked) { var oi = document.getElementById(t.dataset.other); if (oi) oi.focus(); }
+    });
+    sv.addEventListener('input', function (e) { var q = e.target.closest('.sv-q'); if (q && q.classList.contains('sv-bad') && e.target.value.trim()) checkStep(cur); });
+    bNext.addEventListener('click', function () { var errs = checkStep(cur); if (errs.length) { showErr(errs); return; } go(cur + 1, true); });
+    bBack.addEventListener('click', function () { go(cur - 1, true); });
+    sv.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var errs = checkStep(cur); if (errs.length) { showErr(errs); return; }
+      var done = function () { sv.hidden = true; $('.sv-prog', card).hidden = true; svErr.hidden = true; var ok = $('#sv-ok'); ok.classList.add('show'); ok.setAttribute('tabindex', '-1'); card.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); ok.focus({ preventScroll: true }); };
+      if ($('#sv-web').value) { done(); return; }
+      if (!sv.getAttribute('action')) { msgBox('The survey is not open yet', 'Please try again soon.'); return; }
+      bSend.disabled = true; bSend.setAttribute('aria-busy', 'true');
+      var body = new URLSearchParams(); new FormData(sv).forEach(function (v, k) { if (typeof v === 'string') body.append(k, v); });
+      fetch(sv.getAttribute('action'), { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+        if (window.nnEv) window.nnEv('survey_submit', { took_course: q5yes() ? 'yes' : 'no' });
+        done();
+      }).catch(function () {
+        bSend.disabled = false; bSend.removeAttribute('aria-busy');
+        msgBox('Your answers did not send', 'Check your internet connection and press Send again. Nothing is lost.');
+      });
+    });
+    cap(); branch(); go(0, false);
+  }
+
   /* ---- Staircase (3D, lazy) with still fallback ---- */
   var run = !rm && !(navigator.connection && navigator.connection.saveData) && (navigator.hardwareConcurrency || 8) > 4 && (navigator.deviceMemory || 8) > 4;
   var cans = $$('canvas[data-stack]');
