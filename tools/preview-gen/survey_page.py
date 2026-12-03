@@ -8,10 +8,10 @@
 # and fill SURVEY_ENTRY with each question's entry number. tools/preview-gen/survey_ids.py prints both from that link.
 # While SURVEY_FORM_ID is empty the page still builds, but the Send button shows a "not open yet" message.
 
-SURVEY_FORM_ID = ""
+SURVEY_FORM_ID = "1FAIpQLSd7oVMcpnojdWlHrrwzyofTNxTPpvWjb4lm7eYKzWpKOvxyCg"
 SURVEY_ENTRY = {  # question key -> Google Form entry number (the digits in entry.123456789)
-    "q1": "", "q2": "", "q3": "", "q4": "", "q5": "", "q6": "", "q7": "", "q8": "",
-    "q9": "", "q10": "", "q11": "", "q12": "", "q13": "", "q14": "", "q15": "",
+    "q1": "216566699", "q2": "659258899", "q3": "886626162", "q4": "894286499", "q5": "1845381705", "q6": "228813130", "q7": "262160530", "q8": "839515396",
+    "q9": "682845242", "q10": "2110662949", "q11": "450421376", "q12": "761293518", "q13": "1635694671", "q14": "1826247303", "q15": "1217032523",
 }
 
 # Google Form page order: 0 About you, 1 Your learning so far (Q5), 2 Your past courses (Q6-Q8, only if Q5 = Yes),
