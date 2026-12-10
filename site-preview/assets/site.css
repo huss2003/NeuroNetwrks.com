@@ -1834,3 +1834,10 @@ html.js [data-pd]:not(.in) .tm-card,html.js [data-pd]:not(.in) .tm-area,html.js 
 .sv-ok .pd-actions{margin-top:22px}
 .sv-ok-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#F1FAEC;color:var(--green-700)}
 @media (max-width:600px){.sv-opts,.sv-opts--wide{grid-template-columns:1fr}.sv-nav .btn,.sv-back{flex:1;justify-content:center}.sv-next,.sv-send{margin-left:0}}
+
+.ft-grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+.ft-card{background:#fff;border:1px solid #DFE8F6;border-radius:20px;padding:clamp(20px,3vw,36px)}
+.ft-card img{display:block;width:160px;height:160px;border-radius:16px;object-fit:cover}
+.ft-card h3{margin-top:20px;font:700 clamp(1.25rem,1rem + .8vw,1.6rem)/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink,#0B1B33)}
+.ft-card ul{margin-top:12px;padding-left:1.1em;list-style:disc;display:grid;gap:8px;color:#2A3B55;line-height:1.6}
+@media (max-width:760px){.ft-grid{grid-template-columns:1fr}}
