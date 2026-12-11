@@ -1839,5 +1839,6 @@ html.js [data-pd]:not(.in) .tm-card,html.js [data-pd]:not(.in) .tm-area,html.js 
 .ft-card{background:#fff;border:1px solid #DFE8F6;border-radius:20px;padding:clamp(20px,3vw,36px)}
 .ft-card img{display:block;width:160px;height:160px;border-radius:16px;object-fit:cover}
 .ft-card h3{margin-top:20px;font:700 clamp(1.25rem,1rem + .8vw,1.6rem)/1.2 var(--font-display);letter-spacing:-.01em;color:var(--ink,#0B1B33)}
+.ft-role{margin-top:4px;color:var(--blue-text,#0057C2);font-weight:600}
 .ft-card ul{margin-top:12px;padding-left:1.1em;list-style:disc;display:grid;gap:8px;color:#2A3B55;line-height:1.6}
 @media (max-width:760px){.ft-grid{grid-template-columns:1fr}}
